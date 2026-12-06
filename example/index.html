@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus 디자인 키트</title>
+  <script src="../campus-ui/campus.js"></script>
+  <link rel="stylesheet" href="../campus-ui/campus.css">
+  <link rel="stylesheet" href="./example.css">
+  <script defer src="./example.js"></script>
+</head>
+<body class="campus-ui" id="top">
+  <header class="cu-bar">
+    <div class="cu-bar-inner">
+      <a class="cu-brand" href="#top">Campus 디자인 키트</a>
+      <nav class="cu-group" aria-label="페이지 메뉴">
+        <a class="cu-button" href="#library" aria-current="location">자료실</a>
+        <a class="cu-button" href="#palette">색상표</a>
+      </nav>
+      <button class="cu-switch" type="button" role="switch" aria-checked="false">다크모드</button>
+    </div>
+  </header>
+  <main class="cu-container">
+    <section id="library" aria-labelledby="library-title">
+      <h1 id="library-title" class="cu-title">디자인 자료실</h1>
+      <p class="cu-muted intro">필요한 자료를 검색하고 보관함에 담으세요.</p>
+      <div class="tools">
+        <div class="cu-group" role="group" aria-label="자료 범위">
+          <button class="cu-button" type="button" data-filter="all" aria-pressed="true">전체 자료</button>
+          <button class="cu-button" type="button" data-filter="saved" aria-pressed="false">보관함</button>
+        </div>
+        <label class="search">자료 검색 <input class="cu-input" type="search" placeholder="제목 또는 내용"></label>
+      </div>
+      <div class="cu-grid" id="cards">
+        <article class="cu-card">
+          <h2 class="cu-card-title">색상과 타이포그래피</h2>
+          <p class="cu-muted">화면의 배경, 본문, 제목에 쓰는 색과 한글 글꼴을 살펴봅니다.</p>
+          <button class="cu-option" type="button" aria-pressed="false" aria-label="색상과 타이포그래피 보관"><span aria-hidden="true">＋</span> <span class="save-label">보관하기</span></button>
+        </article>
+        <article class="cu-card">
+          <h2 class="cu-card-title">메뉴와 선택 상태</h2>
+          <p class="cu-muted">하나의 유리 표면 안에서 선택한 항목이 어떻게 구분되는지 살펴봅니다.</p>
+          <button class="cu-option" type="button" aria-pressed="false" aria-label="메뉴와 선택 상태 보관"><span aria-hidden="true">＋</span> <span class="save-label">보관하기</span></button>
+        </article>
+        <article class="cu-card">
+          <h2 class="cu-card-title">곡선과 움직임</h2>
+          <p class="cu-muted">카드의 연속 곡률 모서리와 포인터 위치에서 퍼지는 물결을 살펴봅니다.</p>
+          <button class="cu-option" type="button" aria-pressed="false" aria-label="곡선과 움직임 보관"><span aria-hidden="true">＋</span> <span class="save-label">보관하기</span></button>
+        </article>
+      </div>
+      <p class="cu-muted" id="empty" hidden>조건에 맞는 자료가 없습니다.</p>
+      <p class="sr-only" id="count" role="status"></p>
+    </section>
+    <section id="palette" aria-labelledby="palette-title">
+      <h2 id="palette-title" class="cu-card-title">색상표</h2>
+      <p class="cu-muted">현재 테마에 적용된 색상입니다.</p>
+      <ul class="swatches">
+        <li><i style="background:var(--cu-menu)"></i>상단 메뉴 <code>--cu-menu</code></li>
+        <li><i style="background:var(--cu-accent)"></i>강조 <code>--cu-accent</code></li>
+        <li><i style="background:var(--cu-surface)"></i>카드 <code>--cu-surface</code></li>
+        <li><i style="background:var(--cu-ink)"></i>본문 <code>--cu-ink</code></li>
+      </ul>
+      <a class="cu-button cu-button-primary" href="https://github.com/sprakids/campus-design-kit#readme">적용 방법 보기 ↗</a>
+    </section>
+  </main>
+</body>
+</html>
