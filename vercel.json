@@ -1,0 +1,7 @@
+{
+  "framework": null,
+  "outputDirectory": ".",
+  "redirects": [
+    { "source": "/", "destination": "/example/index.html", "permanent": false }
+  ]
+}

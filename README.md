@@ -2,6 +2,8 @@
 
 산업공학의 이해 학습 사이트에서 사용한 네이비 메뉴, 이중 유리 효과, 스쿼클 모서리, 골드 다크모드를 다른 웹사이트에 적용하는 HTML/CSS/JavaScript 키트입니다. 프레임워크나 빌드 도구 없이 사용할 수 있습니다.
 
+[라이브 데모 열기 ↗](https://campus-design-kit.vercel.app/)
+
 ![라이트 모드로 본 디자인 자료실](example/light.png)
 ![다크 모드로 본 디자인 자료실](example/dark.png)
 
