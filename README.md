@@ -65,6 +65,7 @@
 ## 리퀴드 글래스 적용하기
 
 - **메뉴와 필터**는 같은 `.cu-group` 안에 `.cu-button`을 두 개 이상 넣으세요. 포인터나 키보드 포커스가 이동하면 유리가 다음 항목 전체로 미끄러집니다. 유리 아래 한글은 원래 글꼴의 벡터 글자로 다시 그려지며, 링크 이름과 줄바꿈은 유지됩니다.
+- **터치 화면**에서는 메뉴를 누르는 순간 같은 유리 표면이 나타납니다. 같은 가로 메뉴 안에서 손가락을 옮기면 유리도 따라가며, 손을 떼면 잠시 뒤 사라집니다. 페이지를 스크롤하거나 두 손가락으로 확대하면 손동작을 브라우저에 맡깁니다. 가로 스크롤 메뉴에는 `data-cu-menu="scroll-x"`를 지정해 좌우 스크롤도 사용할 수 있습니다.
 - **세로 목차**에는 컨테이너에 `data-cu-menu="list"`, 각 항목에 `.cu-button`을 붙이세요. 가로 300px을 넘는 목차도 행 전체에 유리가 적용됩니다. 현재 페이지는 `aria-current="page"`로 표시합니다.
 - **단독 버튼과 큰 선지**에는 포인터가 들어온 지점에서 물결이 퍼집니다. 일반 그룹에서는 가로 300px 또는 세로 84px 이상이면 물결을 씁니다. 목록도 높이가 84px 이상이면 물결을 씁니다.
 - **클릭 가능한 카드**는 `<a class="cu-card" href="…">` 또는 `<button class="cu-card">`를 사용하세요. 마우스를 올리면 1.8% 커지고 누른 지점에서 물결이 다시 퍼집니다. 본문을 담은 `<article class="cu-card">`는 정지 상태로 읽을 수 있습니다.
@@ -101,6 +102,6 @@
 
 ## 출처와 재사용
 
-이 키트의 CSS, JavaScript, 예제 HTML을 다른 웹사이트에 복사하거나 수정해 사용할 수 있습니다. 학교 로고 자리에는 적용할 사이트의 자체 이름이나 로고를 넣으세요. 원본 디자인은 [산업공학의 이해 학습 사이트](https://snu-ie-406-434-note.vercel.app/)와 [원본 코드](https://github.com/sprakids/snu-ie-406-434-note/tree/6dec53e4ced68456af5110933f8460870904d629)에서 확인할 수 있습니다.
+이 키트의 CSS, JavaScript, 예제 HTML을 다른 웹사이트에 복사하거나 수정해 사용할 수 있습니다. 학교 로고 자리에는 적용할 사이트의 자체 이름이나 로고를 넣으세요. 원본 디자인은 [산업공학의 이해 학습 사이트](https://snu-ie-406-434-note.vercel.app/)와 [원본 코드](https://github.com/sprakids/snu-ie-406-434-note/tree/fd04ae1f1296b3cb024972d28fcf3e8a9524f789)에서 확인할 수 있습니다.
 
 동봉된 글꼴을 재배포할 때는 각 글꼴의 원본 라이선스 파일을 함께 포함하세요. [Gmarket Sans 라이선스](campus-ui/fonts/GmarketSans-LICENSE.txt), [Noto Sans KR 라이선스](campus-ui/fonts/NotoSansKR-OFL.txt), [Montserrat 라이선스](campus-ui/fonts/Montserrat-OFL.txt)
