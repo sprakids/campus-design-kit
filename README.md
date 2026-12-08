@@ -98,10 +98,10 @@
 | 카드 `--cu-surface` | `#FFFFFF` | `#292C2F` |
 | 본문 `--cu-ink` | `#27313F` | `#F2DDA3` |
 
-제목은 Gmarket Sans Bold, 본문은 Noto Sans KR, 숫자는 Montserrat를 사용합니다. 자체 글꼴은 `--cu-heading-font`, `--cu-body-font`, `--cu-number-font`로 지정할 수 있습니다.
+제목은 Gmarket Sans Bold, 본문은 Noto Sans KR, 숫자는 Montserrat를 사용합니다. 본문과 메뉴에서 자주 쓰는 굵기는 동봉된 Noto Sans KR에서 추출한 Regular(400), SemiBold(600), Bold(700)를 사용합니다. CSS 본문과 굴절된 SVG 글자에 같은 획을 그리기 위해서입니다. 자체 글꼴은 `--cu-heading-font`, `--cu-body-font`, `--cu-number-font`로 지정할 수 있습니다.
 
 ## 출처와 재사용
 
-이 키트의 CSS, JavaScript, 예제 HTML을 다른 웹사이트에 복사하거나 수정해 사용할 수 있습니다. 학교 로고 자리에는 적용할 사이트의 자체 이름이나 로고를 넣으세요. 원본 디자인은 [산업공학의 이해 학습 사이트](https://snu-ie-406-434-note.vercel.app/)와 [원본 코드](https://github.com/sprakids/snu-ie-406-434-note/tree/fd04ae1f1296b3cb024972d28fcf3e8a9524f789)에서 확인할 수 있습니다.
+이 키트의 CSS, JavaScript, 예제 HTML을 다른 웹사이트에 복사하거나 수정해 사용할 수 있습니다. 학교 로고 자리에는 적용할 사이트의 자체 이름이나 로고를 넣으세요. 원본 디자인은 [산업공학의 이해 학습 사이트](https://snu-ie-406-434-note.vercel.app/)와 [원본 코드](https://github.com/sprakids/snu-ie-406-434-note/tree/49ddb5020e028a6b970ee5f5e311731da78f4040)에서 확인할 수 있습니다.
 
 동봉된 글꼴을 재배포할 때는 각 글꼴의 원본 라이선스 파일을 함께 포함하세요. [Gmarket Sans 라이선스](campus-ui/fonts/GmarketSans-LICENSE.txt), [Noto Sans KR 라이선스](campus-ui/fonts/NotoSansKR-OFL.txt), [Montserrat 라이선스](campus-ui/fonts/Montserrat-OFL.txt)
