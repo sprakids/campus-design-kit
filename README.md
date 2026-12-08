@@ -30,6 +30,7 @@
       <a class="cu-brand" href="./">내 자료실</a>
       <nav class="cu-group" aria-label="주 메뉴">
         <a class="cu-button" href="#reading" aria-current="location">읽기 목록</a>
+        <a class="cu-button" href="./saved.html">보관함</a>
       </nav>
       <button type="button" class="cu-switch" role="switch" aria-checked="false">다크모드</button>
     </div>
@@ -45,7 +46,7 @@
 </html>
 ```
 
-마지막 링크의 `article.html`을 실제 자료 주소로 바꾸세요. 검색, 보관함, 테마 전환을 직접 조작할 수 있는 [전체 예제](example/index.html)도 들어 있습니다. 저장소 루트에서 `python -m http.server 8000`을 실행하고 브라우저에서 `http://localhost:8000/example/`을 여세요.
+예시의 `article.html`과 `saved.html`을 실제 자료 주소로 바꾸세요. 검색, 보관함, 테마 전환을 직접 조작할 수 있는 [전체 예제](example/index.html)도 들어 있습니다. 저장소 루트에서 `python -m http.server 8000`을 실행하고 브라우저에서 `http://localhost:8000/example/`을 여세요.
 
 ## 구성 요소
 
@@ -59,7 +60,17 @@
 | 다크모드 | `role="switch"`가 있는 `.cu-switch` 버튼을 씁니다. 처음에는 기기의 색상 설정을 따르고, 사용자가 전환하면 같은 출처의 브라우저 저장소에 선택을 기억합니다. |
 | 테마별 로고 | `.cu-brand` 링크 안에 해당 사이트의 이미지 두 장을 넣고 각각 `.cu-logo-light`, `.cu-logo-dark`를 붙입니다. 두 이미지의 대체 텍스트는 같은 홈 링크 이름을 사용합니다. |
 
-스쿼클 모서리는 카드 44px, 메뉴 그룹 32px, 버튼 24px가 기본입니다. 브라우저가 CSS 스쿼클을 지원하면 기본 기능을 쓰고, 그 외에는 지원되는 요소에 크기에 맞춘 베지어 곡선을 그립니다. 물결은 마우스가 들어온 지점에서 퍼집니다. 기기의 ‘동작 줄이기’를 켜면 물결과 테마 전환 애니메이션이 멈춥니다.
+스쿼클 모서리는 카드 44px, 메뉴 그룹 32px, 버튼 24px가 기본입니다. 브라우저가 CSS 스쿼클을 지원하면 기본 기능을 쓰고, 그 외에는 지원되는 요소에 크기에 맞춘 베지어 곡선을 그립니다.
+
+## 리퀴드 글래스 적용하기
+
+- **메뉴와 필터**는 같은 `.cu-group` 안에 `.cu-button`을 두 개 이상 넣으세요. 포인터나 키보드 포커스가 이동하면 유리가 다음 항목 전체로 미끄러집니다. 유리 아래 한글은 원래 글꼴의 벡터 글자로 다시 그려지며, 링크 이름과 줄바꿈은 유지됩니다.
+- **세로 목차**에는 컨테이너에 `data-cu-menu="list"`, 각 항목에 `.cu-button`을 붙이세요. 가로 300px을 넘는 목차도 행 전체에 유리가 적용됩니다. 현재 페이지는 `aria-current="page"`로 표시합니다.
+- **단독 버튼과 큰 선지**에는 포인터가 들어온 지점에서 물결이 퍼집니다. 일반 그룹에서는 가로 300px 또는 세로 84px 이상이면 물결을 씁니다. 목록도 높이가 84px 이상이면 물결을 씁니다.
+- **클릭 가능한 카드**는 `<a class="cu-card" href="…">` 또는 `<button class="cu-card">`를 사용하세요. 마우스를 올리면 1.8% 커지고 누른 지점에서 물결이 다시 퍼집니다. 본문을 담은 `<article class="cu-card">`는 정지 상태로 읽을 수 있습니다.
+- **동작 줄이기와 강제 색상**에서는 굴절, 확대, 물결을 끕니다. 별도의 SVG나 이미지 다운로드 없이 작동합니다.
+
+기존 테마 설정을 관리하는 사이트는 `<script src="./campus-ui/campus.js" data-campus-external-theme></script>`로 불러오고, 기존 테마 코드에서 `document.documentElement.dataset.campusTheme`을 `light` 또는 `dark`로 지정하세요. 테마 버튼과 저장 키는 기존 코드가 관리합니다.
 
 ## 색상과 글꼴 바꾸기
 
@@ -90,6 +101,6 @@
 
 ## 출처와 재사용
 
-이 키트의 CSS, JavaScript, 예제 HTML을 다른 웹사이트에 복사하거나 수정해 사용할 수 있습니다. 학교 로고 자리에는 적용할 사이트의 자체 이름이나 로고를 넣으세요. 원본 디자인은 [산업공학의 이해 학습 사이트](https://snu-ie-406-434-note.vercel.app/)와 [원본 코드](https://github.com/sprakids/snu-ie-406-434-note/tree/a29d47e549c381e5257336fd921ad16116ad9ca2)에서 확인할 수 있습니다.
+이 키트의 CSS, JavaScript, 예제 HTML을 다른 웹사이트에 복사하거나 수정해 사용할 수 있습니다. 학교 로고 자리에는 적용할 사이트의 자체 이름이나 로고를 넣으세요. 원본 디자인은 [산업공학의 이해 학습 사이트](https://snu-ie-406-434-note.vercel.app/)와 [원본 코드](https://github.com/sprakids/snu-ie-406-434-note/tree/6dec53e4ced68456af5110933f8460870904d629)에서 확인할 수 있습니다.
 
 동봉된 글꼴을 재배포할 때는 각 글꼴의 원본 라이선스 파일을 함께 포함하세요. [Gmarket Sans 라이선스](campus-ui/fonts/GmarketSans-LICENSE.txt), [Noto Sans KR 라이선스](campus-ui/fonts/NotoSansKR-OFL.txt), [Montserrat 라이선스](campus-ui/fonts/Montserrat-OFL.txt)

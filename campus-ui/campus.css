@@ -261,29 +261,6 @@
   .campus-ui .cu-switch::before { transition: background-color .32s ease; }
   .campus-ui .cu-switch::after { transition: transform .36s cubic-bezier(.2,.8,.25,1.15); }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .campus-ui :is(.cu-button, .cu-option):not(:disabled):hover { transform: translateY(-1px); }
-  .campus-ui :is(.cu-button, .cu-option).cu-ripple::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    z-index: -1;
-    left: var(--cu-pointer-x, 50%);
-    top: var(--cu-pointer-y, 50%);
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 1px solid var(--cu-shine);
-    background: radial-gradient(circle, transparent 12%, var(--cu-shine) 44%, var(--cu-ripple) 62%, transparent 73%);
-    animation: cu-water .85s cubic-bezier(.15,.7,.25,1) both;
-  }
-}
-@keyframes cu-water {
-  0% { opacity: 0; transform: translate(-50%,-50%) scale(.05); }
-  18% { opacity: .8; }
-  45% { opacity: .5; transform: translate(-50%,-50%) scale(.85,.65); }
-  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.9,1.5); }
-}
 .campus-ui .cu-curve {
   position: relative;
   clip-path: var(--cu-outline-path);
@@ -310,3 +287,116 @@
 @media print {
   .campus-ui .cu-switch { display: none; }
 }
+
+.campus-ui :is(a,button).cu-card {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+@media screen {
+  .cu-glass-ink {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  [data-cu-refracted] { -webkit-text-fill-color: transparent; }
+  /* The rim and the glyphs are painted separately at display resolution. */
+  .cu-droplet {
+    --light-x: 30%;
+    --light-y: -50%;
+    --return-x: 65%;
+    --glint: 255 255 255;
+    --rim: 65 114 167;
+    position: fixed;
+    z-index: 9999;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+    box-sizing: border-box;
+    pointer-events: none;
+    border-radius: 24px;
+    corner-shape: squircle;
+    overflow: hidden;
+    --edge: #000, #000 48%, transparent;
+    --rim-mask:
+      linear-gradient(to bottom, var(--edge)) top / 100% var(--rim-depth) no-repeat,
+      linear-gradient(to top, var(--edge)) bottom / 100% var(--rim-depth) no-repeat,
+      linear-gradient(to right, var(--edge)) left / var(--rim-depth) 100% no-repeat,
+      linear-gradient(to left, var(--edge)) right / var(--rim-depth) 100% no-repeat;
+    -webkit-mask: var(--rim-mask);
+    mask: var(--rim-mask);
+    opacity: 0;
+    visibility: hidden;
+    background:
+      radial-gradient(ellipse 76% 112% at var(--light-x) var(--light-y),
+        rgb(var(--glint) / .58), rgb(var(--glint) / .15) 43%, rgb(var(--glint) / .55) 54%, transparent 74%),
+      radial-gradient(ellipse 85% 80% at var(--return-x) 125%,
+        transparent 31%, rgb(var(--rim) / .31) 53%, rgb(var(--glint) / .48) 67%, transparent 87%),
+      linear-gradient(160deg, rgb(var(--rim) / .18), transparent 42% 66%, rgb(var(--rim) / .22));
+    box-shadow:
+      inset 0 1px 1px rgb(var(--glint) / .86),
+      inset 1px 0 2px rgb(var(--glint) / .46),
+      inset -1px -1px 2px rgb(var(--rim) / .55),
+      inset 0 -2.5px 3px rgb(var(--glint) / .42),
+      0 3px 7px -3px rgb(25 40 67 / .22);
+    transition: opacity 150ms ease-out, visibility 0s 150ms;
+  }
+  .cu-droplet svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgb(var(--rim) / .58);
+    stroke-width: 1.25px;
+    filter: drop-shadow(0 1px .65px rgb(var(--glint) / .85));
+  }
+  .cu-droplet.visible { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .cu-droplet[data-cu-dark] { --glint: 255 243 212; --rim: 205 170 87; }
+
+  /* This wave starts at the entry point once and stays within a large card's outline. */
+  [data-cu-surface=ripple]::after {
+    content: ""; position: absolute; z-index: 1; pointer-events: none;
+    left: var(--cu-water-x,50%); top: var(--cu-water-y,50%);
+    width: 120px; height: 120px; border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / .62);
+    background: radial-gradient(circle, rgb(255 255 255 / .08) 15%, rgb(255 255 255 / .25) 48%, rgb(149 184 235 / .12) 62%, transparent 72%);
+    box-shadow: inset 0 0 12px rgb(255 255 255 / .35), 0 0 8px rgb(165 194 237 / .12);
+    animation: cu-water .85s cubic-bezier(.15,.7,.25,1) both;
+  }
+  [data-campus-theme=dark] [data-cu-surface=ripple]::after {
+    border-color: rgb(245 213 117 / .62);
+    background: radial-gradient(circle, transparent 15%, rgb(245 213 117 / .25) 48%, rgb(233 195 78 / .12) 62%, transparent 72%);
+  }
+  @keyframes cu-water {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(.05); border-radius: 45% 55% 52% 48%; }
+    18% { opacity: .85; }
+    45% { opacity: .5; transform: translate(-50%,-50%) scale(.85,.65); border-radius: 55% 45% 48% 52%; }
+    100% { opacity: 0; transform: translate(-50%,-50%) scale(1.9,1.5); border-radius: 50%; }
+  }
+  .campus-ui :is(a,button).cu-card[data-cu-surface=ripple]::after {
+    width: 215px;
+    height: 215px;
+    border: 2px solid rgb(72 123 188 / .55);
+    background: radial-gradient(circle, transparent 29%, rgb(91 151 215 / .13) 47%, rgb(87 144 212 / .32) 59%, rgb(255 255 255 / .55) 65%, transparent 72%);
+  }
+  [data-campus-theme=dark] .campus-ui :is(a,button).cu-card[data-cu-surface=ripple]::after {
+    border-color: rgb(241 202 110 / .68);
+    background: radial-gradient(circle, transparent 29%, rgb(235 192 87 / .14) 47%, rgb(240 199 100 / .35) 59%, rgb(255 235 174 / .48) 65%, transparent 72%);
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .campus-ui :is(a,button).cu-card:not(:disabled):not([aria-disabled=true]):hover { transform: translateY(-2px) scale(1.018); }
+    .campus-ui :is(a,button).cu-card:not(:disabled):not([aria-disabled=true]):active { transform: scale(.995); }
+  }
+  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    .cu-droplet, .cu-glass-ink, [data-cu-surface=ripple]::after { display: none; }
+    [data-cu-refracted] { -webkit-text-fill-color: currentColor; }
+  }
+}
+@media print { .cu-droplet, .cu-glass-ink, [data-cu-surface=ripple]::after { display: none; } }
